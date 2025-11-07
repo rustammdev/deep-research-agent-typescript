@@ -1,0 +1,41 @@
+{
+  "name": "deep-research-agent-typescript",
+  "version": "1.0.0",
+  "description": "An intelligent AI research agent that conducts web research and generates detailed markdown reports using LangChain and OpenAI",
+  "main": "deep_agent.ts",
+  "scripts": {
+    "start": "tsx deep_agent.ts",
+    "dev": "tsx watch deep_agent.ts"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "research",
+    "langchain",
+    "openai",
+    "typescript",
+    "deepagents",
+    "automation"
+  ],
+  "author": "Your Name",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/deep-research-agent-typescript.git"
+  },
+  "type": "module",
+  "dependencies": {
+    "@langchain/core": "^1.0.3",
+    "@langchain/langgraph": "^1.0.1",
+    "@langchain/openai": "^1.0.0",
+    "@langchain/tavily": "^1.0.0",
+    "deepagents": "^1.1.0",
+    "dotenv": "^17.2.3",
+    "langchain": "^1.0.3",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "tsx": "^4.20.6"
+  }
+}
