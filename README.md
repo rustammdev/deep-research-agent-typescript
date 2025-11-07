@@ -61,35 +61,60 @@ The agent will:
 
 The agent has access to the following tools:
 
-- **internet_search**: Search the web using Tavily API
-- **write_todos**: Create and manage to-do lists
-- **write_file**: Create new files
-- **edit_file**: Edit existing files
-- **read_file**: Read file contents
-- **ls**: List files in directories
-- **task**: Spawn sub-agents for specific tasks
+### Custom Tools
+
+- **internet_search**: Search the web using Tavily API with configurable parameters
+
+### Built-in FilesystemBackend Tools
+
+- **ls**: List files in a directory with metadata (size, modified time)
+- **read_file**: Read file contents with line numbers, supports offset/limit for large files
+- **write_file**: Create new files in the working directory
+- **edit_file**: Perform exact string replacements in files (with global replace mode)
+- **glob**: Find files matching patterns (e.g., `**/*.py`, `src/**/*.ts`)
+- **grep**: Search file contents with multiple output modes (files only, content with context, or counts)
 
 ## 📁 Project Structure
 
 ```
 deep-research-agent-typescript/
 ├── tools/
-│   ├── search_tool.ts      # Internet search functionality
-│   └── agent_tools.ts      # File and task management tools
-├── deep_agent.ts           # Main agent configuration
+│   ├── search_tool.ts      # Internet search functionality (Tavily API)
+│   └── agent_tools.ts      # Custom tool examples (optional)
+├── deep_agent.ts           # Main agent configuration with FilesystemBackend
 ├── package.json            # Project dependencies
+├── tsconfig.json           # TypeScript configuration
 ├── .env                    # Environment variables (not tracked)
-└── README.md              # This file
+├── .env.example            # Environment template
+├── .gitignore              # Git ignore rules
+├── LICENSE                 # ISC License
+├── README.md               # This file
+├── SETUP.md                # Detailed setup guide
+└── CONTRIBUTING.md         # Contribution guidelines
 ```
 
 ## 🔧 Configuration
 
 You can customize the agent by modifying `deep_agent.ts`:
 
+### Model Configuration
+
 - **Model**: Change the OpenAI model (default: `gpt-4o-mini`)
 - **Temperature**: Adjust creativity (default: `0` for deterministic output)
 - **System Prompt**: Customize the agent's behavior and instructions
 - **Recursion Limit**: Set maximum steps (default: `50`)
+
+### FilesystemBackend Configuration
+
+- **rootDir**: Set the working directory for file operations (default: `.`)
+- **virtualMode**: Enable safe mode with validation (default: `true`)
+
+```typescript
+backend: new FilesystemBackend({
+  rootDir: ".", // Current directory
+  virtualMode: true, // Safe mode enabled
+});
+```
 
 ## 📝 Example Output
 

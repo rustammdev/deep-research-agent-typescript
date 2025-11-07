@@ -61,9 +61,31 @@ model: new ChatOpenAI({
 }),
 ```
 
+### Configure FilesystemBackend
+
+Customize file system operations:
+
+```typescript
+backend: new FilesystemBackend({
+  rootDir: ".", // Change working directory
+  virtualMode: true, // Enable/disable safe mode
+});
+```
+
 ### Modify System Prompt
 
 Edit the `researchInstructions` variable in `deep_agent.ts` to change agent behavior.
+
+### Built-in Tools
+
+FilesystemBackend provides these tools automatically:
+
+- `ls` - List files with metadata
+- `read_file` - Read files with line numbers
+- `write_file` - Create new files
+- `edit_file` - Edit existing files
+- `glob` - Find files by pattern
+- `grep` - Search file contents
 
 ## Troubleshooting
 

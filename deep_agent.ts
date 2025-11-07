@@ -4,20 +4,18 @@
  * An intelligent AI agent that conducts research and generates detailed reports.
  * Built with LangChain, DeepAgents, and OpenAI GPT-4o-mini.
  * 
- * @author Your Name
+ * Features:
+ * - FilesystemBackend: Built-in file system operations (ls, read_file, write_file, edit_file, glob, grep)
+ * - Internet Search: Web search capability via Tavily API
+ * - Real-time Streaming: See agent progress in real-time
+ * - Markdown Reports: Generates well-structured research reports
+ * 
+ * @author rustam
  * @version 1.0.0
  */
 
-import { createDeepAgent } from "deepagents";
+import { createDeepAgent, FilesystemBackend } from "deepagents";
 import { internetSearch } from "./tools/search_tool";
-import {
-  writeTodos,
-  listFiles,
-  readFile,
-  writeFile,
-  editFile,
-  taskTool,
-} from "./tools/agent_tools";
 import { ChatOpenAI } from "@langchain/openai";
 import "dotenv/config"; // Load environment variables from .env file
 
@@ -28,16 +26,14 @@ import "dotenv/config"; // Load environment variables from .env file
 const researchInstructions = `You are an expert researcher. Your job is to conduct thorough research and write a detailed report.
 
 WORKFLOW (follow these steps in order):
-1. Create a to-do list using write_todos tool
-2. Search for information using internet_search tool (do this ONCE)
-3. Create a markdown file using write_file tool with your findings
-4. STOP after creating the file - your job is done
+1. Search for information using internet_search tool (do this ONCE)
+2. Create a markdown file using write_file tool with your findings
+3. STOP after creating the file - your job is done
 
 IMPORTANT RULES:
 - Use RELATIVE file paths only (e.g., "report.md" NOT "/report.md")
 - After successfully creating the file, STOP - do not try to create it again
 - If file creation fails, try ONE more time with a simpler filename
-- Do not use absolute paths like /home/user/file.md
 
 Your report should include:
 - Title
@@ -47,24 +43,31 @@ Your report should include:
 - Timestamp
 
 Available tools:
-- internet_search: Search the web
-- write_todos: Create to-do list
-- write_file: Create files (use relative paths!)
+- internet_search: Search the web for information
 `;
 
 /**
- * Create the deep research agent with all available tools.
- * The agent uses GPT-4o-mini for intelligent decision-making.
+ * Create the deep research agent with FilesystemBackend and custom tools.
+ * 
+ * FilesystemBackend provides built-in file system operations:
+ * - ls: List files with metadata (size, modified time)
+ * - read_file: Read file contents with line numbers and pagination
+ * - write_file: Create new files
+ * - edit_file: Perform exact string replacements (supports global replace)
+ * - glob: Find files matching patterns 
+ * - grep: Search file contents with context (files only, content, or counts)
+ * 
+ * Configuration:
+ * - rootDir: Working directory for file operations (current directory)
+ * - virtualMode: Enables safe file operations with validation
  */
 const agent = createDeepAgent({
+  backend: new FilesystemBackend({
+    rootDir: ".",        // Current directory as root
+    virtualMode: true,   // Enable safe mode with validation
+  }),
   tools: [
-    internetSearch,    // Web search capability
-    writeTodos,        // Task management
-    listFiles,         // File system navigation
-    readFile,          // File reading
-    writeFile,         // File creation
-    editFile,          // File editing
-    taskTool,          // Sub-agent spawning
+    internetSearch,      // Custom web search tool via Tavily API
   ],
   systemPrompt: researchInstructions,
   model: new ChatOpenAI({
